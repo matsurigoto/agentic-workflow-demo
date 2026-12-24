@@ -90,5 +90,12 @@ public class StringUtilsTest {
         assertEquals("", StringUtils.join(new String[]{}, ","));
     }
     
-    // No test for padRight - it has a known StringIndexOutOfBoundsException bug
+    @Test
+    public void testPadRight() {
+        assertEquals("hello ", StringUtils.padRight("hello", 6));
+        assertEquals("hello", StringUtils.padRight("hello", 5));
+        assertEquals("long string", StringUtils.padRight("long string", 5));
+        assertEquals("", StringUtils.padRight("", 0));
+        assertEquals("   ", StringUtils.padRight(null, 3));
+    }
 }

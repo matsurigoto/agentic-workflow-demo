@@ -81,7 +81,9 @@ public class StringUtils {
      */
     public static String padRight(String str, int width) {
         if (str == null) str = "";
-        // BUG: StringIndexOutOfBoundsException when str.length() > width
+        if (str.length() >= width) {
+            return str;
+        }
         return str + new String(new char[width - str.length()]).replace('\0', ' ');
     }
     
